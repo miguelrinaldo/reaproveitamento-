@@ -1,0 +1,50 @@
+<header>
+  <h1>Painel do Gestor</h1>
+</header>
+
+<section class="kpis">
+  <div class="kpi destaque">
+    <small>Alimento recuperado no mês</small>
+    <b>{{ resumo().kgRecuperados | number }} kg</b>
+  </div>
+  <div class="kpi">
+    <small>Desperdício evitado</small>
+    <b>{{ resumo().valorEvitado | currency:'BRL' }}</b>
+  </div>
+  <div class="kpi">
+    <small>Pessoas atendidas</small>
+    <b>{{ resumo().pessoasAtendidas | number }}</b>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Kg recuperados por mês</h2>
+  <div class="barras">
+    @for (m of resumo().porMes; track m.mes) {
+      <div class="barra-item">
+        <span>{{ m.kg }}</span>
+        <i [style.height.px]="altura(m.kg)"></i>
+        <small>{{ m.mes }}</small>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="card">
+  <h2>Lotes perto do vencimento</h2>
+  <table>
+    <thead>
+      <tr><th>Alimento</th><th>Quantidade</th><th>Validade</th><th>Situação</th></tr>
+    </thead>
+    <tbody>
+      @for (l of resumo().vencendo; track l.alimento) {
+        <tr>
+          <td>{{ l.alimento }}</td>
+          <td>{{ l.quantidadeKg }} kg</td>
+          <td>{{ l.validade }}</td>
+          <td><span class="tag" [class]="'tag ' + l.situacao">{{ l.situacao }}</span></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>
