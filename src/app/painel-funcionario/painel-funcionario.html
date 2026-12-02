@@ -1,1 +1,125 @@
+<div id="painel-funcionario">
 
+  <section class="boas-vindas">
+    <h1>Painel do Funcionário</h1>
+    <p>Cadastre e gerencie a equipe do Reaproveitamento+.</p>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <span class="card-titulo">Funcionários cadastrados</span>
+      <strong class="card-valor">{{ total() }}</strong>
+    </div>
+    <div class="card destaque">
+      <span class="card-titulo">Cargos diferentes</span>
+      <strong class="card-valor">{{ totalCargos() }}</strong>
+    </div>
+  </section>
+
+  @if (mensagem()) {
+    <p class="mensagem" [class.erro]="erro()">{{ mensagem() }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
+    <h2>{{ editandoId() ? 'Editar funcionário' : 'Novo funcionário' }}</h2>
+
+    <div class="grid">
+      <label>Nome
+        <input formControlName="nome" />
+        @if (invalido('nome')) { <small>Nome obrigatório (mín. 3 letras).</small> }
+      </label>
+
+      <label>CPF
+        <input formControlName="cpf" maxlength="11" placeholder="Somente números" />
+        @if (invalido('cpf')) { <small>CPF deve ter 11 dígitos.</small> }
+      </label>
+
+      <label>Sexo
+        <select formControlName="sexo">
+          <option value="">Selecione</option>
+          <option value="M">Masculino</option>
+          <option value="F">Feminino</option>
+        </select>
+        @if (invalido('sexo')) { <small>Selecione o sexo.</small> }
+      </label>
+
+      <label>Data de nascimento
+        <input type="date" formControlName="dataNascimento" />
+        @if (invalido('dataNascimento')) { <small>Informe a data.</small> }
+      </label>
+
+      <label>E-mail
+        <input type="email" formControlName="email" />
+        @if (invalido('email')) { <small>E-mail inválido.</small> }
+      </label>
+
+      <label>Telefone
+        <input formControlName="telefone" />
+        @if (invalido('telefone')) { <small>Informe o telefone.</small> }
+      </label>
+
+      <label>Cargo
+        <input formControlName="cargo" />
+        @if (invalido('cargo')) { <small>Informe o cargo.</small> }
+      </label>
+
+      <label>Data de admissão
+        <input type="date" formControlName="dataAdmissao" />
+        @if (invalido('dataAdmissao')) { <small>Informe a data.</small> }
+      </label>
+
+      <label>CEP
+        <input formControlName="cep" maxlength="8" placeholder="Somente números" />
+        @if (invalido('cep')) { <small>CEP deve ter 8 dígitos.</small> }
+      </label>
+
+      <label>Número
+        <input formControlName="numero" />
+        @if (invalido('numero')) { <small>Informe o número.</small> }
+      </label>
+
+      <label>Complemento
+        <input formControlName="complemento" />
+      </label>
+    </div>
+
+    <div class="acoes">
+      <button type="submit">{{ editandoId() ? 'Atualizar' : 'Cadastrar' }}</button>
+      @if (editandoId()) {
+        <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
+      }
+    </div>
+  </form>
+
+  <input id="buscar" type="search" placeholder="Buscar por nome ou cargo" (input)="buscar($event)" />
+
+  <table id="tabela-funcionarios">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Cargo</th>
+        <th>E-mail</th>
+        <th>Telefone</th>
+        <th>Admissão</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (f of filtrados(); track f.idPessoa) {
+        <tr>
+          <td>{{ f.nome }}</td>
+          <td>{{ f.cargo }}</td>
+          <td>{{ f.email }}</td>
+          <td>{{ f.telefone }}</td>
+          <td>{{ f.dataAdmissao | date: 'dd/MM/yyyy' }}</td>
+          <td>
+            <button (click)="editar(f)">Editar</button>
+            <button class="perigo" (click)="excluir(f)">Excluir</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6">Nenhum funcionário encontrado.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
