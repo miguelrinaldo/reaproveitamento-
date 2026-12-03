@@ -1,1 +1,132 @@
-<p>producao works!</p>
+<div id="producao">
+
+  <section class="topo">
+    <h1>Produção</h1>
+    <p>Transforme alimentos próximos do vencimento em novos produtos.</p>
+  </section>
+
+  @if (usandoExemplo()) {
+    <p class="aviso">API indisponível: exibindo lotes de exemplo.</p>
+  }
+
+  <section class="cards">
+    <div class="card">
+      <span class="card-titulo">Lotes cadastrados</span>
+      <strong class="card-valor">{{ total() }}</strong>
+    </div>
+    <div class="card planejada">
+      <span class="card-titulo">Planejados</span>
+      <strong class="card-valor">{{ planejadas() }}</strong>
+    </div>
+    <div class="card andamento">
+      <span class="card-titulo">Em andamento</span>
+      <strong class="card-valor">{{ emAndamento() }}</strong>
+    </div>
+    <div class="card concluida">
+      <span class="card-titulo">Concluídos</span>
+      <strong class="card-valor">{{ concluidas() }}</strong>
+    </div>
+  </section>
+
+  @if (mensagem()) {
+    <p class="mensagem" [class.erro]="erro()">{{ mensagem() }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
+    <h2>Novo lote de produção</h2>
+
+    <div class="grid">
+      <label>Produto a produzir
+        <input formControlName="produto" placeholder="Ex.: Bolo de banana" />
+        @if (invalido('produto')) { <small>Informe o produto (mín. 3 letras).</small> }
+      </label>
+
+      <label>Alimentos reaproveitados
+        <input formControlName="ingredientes" placeholder="Ex.: Banana prata (8 kg)" />
+        @if (invalido('ingredientes')) { <small>Informe os alimentos usados.</small> }
+      </label>
+
+      <label>Quantidade produzida
+        <input type="number" min="1" formControlName="quantidade" />
+        @if (invalido('quantidade')) { <small>A quantidade deve ser maior que zero.</small> }
+      </label>
+
+      <label>Unidade
+        <select formControlName="unidade">
+          @for (u of unidades; track u) {
+            <option [value]="u">{{ u }}</option>
+          }
+        </select>
+      </label>
+
+      <label>Data da produção
+        <input type="date" formControlName="dataProducao" />
+        @if (invalido('dataProducao')) { <small>Informe a data.</small> }
+      </label>
+
+      <label>Responsável
+        <input formControlName="responsavel" />
+        @if (invalido('responsavel')) { <small>Informe o responsável.</small> }
+      </label>
+    </div>
+
+    <div class="acoes">
+      <button type="submit">Cadastrar lote</button>
+    </div>
+  </form>
+
+  <input
+    id="buscar"
+    type="search"
+    placeholder="Buscar por produto, alimento ou responsável"
+    (input)="buscar($event)"
+  />
+
+  <div class="filtros">
+    @for (f of filtros; track f.texto) {
+      <button
+        type="button"
+        class="chip"
+        [class.ativo]="filtroStatus() === f.valor"
+        (click)="filtrarStatus(f.valor)"
+      >
+        {{ f.texto }}
+      </button>
+    }
+  </div>
+
+  <table id="tabela-producao">
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Alimentos reaproveitados</th>
+        <th>Quantidade</th>
+        <th>Data</th>
+        <th>Responsável</th>
+        <th>Situação</th>
+        <th>Ação</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of filtradas(); track p.idProducao) {
+        <tr>
+          <td>{{ p.produto }}</td>
+          <td>{{ p.ingredientes }}</td>
+          <td>{{ p.quantidade }} {{ p.unidade }}</td>
+          <td>{{ p.dataProducao | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ p.responsavel }}</td>
+          <td><span class="status" [class]="'status ' + p.status">{{ textoStatus(p.status) }}</span></td>
+          <td>
+            @if (proximoStatus(p.status)) {
+              <button (click)="avancar(p)">{{ textoBotao(p.status) }}</button>
+            } @else {
+              <span class="feito">Finalizado</span>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="7">Nenhum lote encontrado.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,253 @@
+:root {
+  --cor-principal: #2d7d6f;
+  --cor-principal-escura: #246559;
+  --cor-perigo: #c0392b;
+  --cor-fundo: #f3f6f5;
+  --cor-borda: #d9e1df;
+  --cor-texto: #2b2b2b;
+  --cor-texto-suave: #6b7a77;
+}
+
+#producao {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.topo h1 { margin: 0 0 4px; color: var(--cor-principal); }
+.topo p  { margin: 0 0 24px; color: var(--cor-texto-suave); }
+
+.aviso {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  font-size: 14px;
+  background: #fff1cc;
+  border-left: 4px solid #e0a100;
+  border-radius: 6px;
+}
+
+/* ---------- Cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background: #fff;
+  border-left: 5px solid var(--cor-principal);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card.planejada { border-left-color: #1f5aa6; }
+.card.andamento { border-left-color: #e0a100; }
+.card.concluida { border-left-color: #1e7a4c; }
+
+.card-titulo { font-size: 14px; color: var(--cor-texto-suave); }
+.card-valor  { font-size: 32px; }
+
+/* ---------- Mensagem ---------- */
+.mensagem {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  font-size: 14px;
+  background: #eaf6f3;
+  border-left: 4px solid var(--cor-principal);
+  border-radius: 6px;
+}
+
+.mensagem.erro {
+  background: #fbe9e7;
+  border-left-color: var(--cor-perigo);
+}
+
+/* ---------- Formulário ---------- */
+.formulario {
+  margin-bottom: 32px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.formulario h2 {
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  font-size: 20px;
+  border-bottom: 2px solid var(--cor-fundo);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--cor-texto-suave);
+}
+
+.formulario input,
+.formulario select {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--cor-texto);
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+  outline: none;
+  border-color: var(--cor-principal);
+  box-shadow: 0 0 0 3px rgba(45, 125, 111, 0.2);
+}
+
+.formulario input.ng-invalid.ng-touched,
+.formulario select.ng-invalid.ng-touched {
+  border-color: var(--cor-perigo);
+}
+
+.formulario small {
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--cor-perigo);
+}
+
+.acoes { margin-top: 24px; }
+
+button {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  background: var(--cor-principal);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover  { background: var(--cor-principal-escura); }
+button:active { transform: scale(0.97); }
+
+/* ---------- Busca e filtros ---------- */
+#buscar {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  font-size: 14px;
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#buscar:focus {
+  outline: none;
+  border-color: var(--cor-principal);
+  box-shadow: 0 0 0 3px rgba(45, 125, 111, 0.2);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.chip {
+  padding: 8px 16px;
+  font-size: 14px;
+  color: var(--cor-principal);
+  background: #fff;
+  border: 1px solid var(--cor-principal);
+  border-radius: 20px;
+}
+
+.chip:hover { background: #eaf3f1; }
+
+.chip.ativo {
+  color: #fff;
+  background: var(--cor-principal);
+}
+
+/* ---------- Tabela ---------- */
+#tabela-producao {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+#tabela-producao th {
+  padding: 14px;
+  text-align: left;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #fff;
+  background: var(--cor-principal);
+}
+
+#tabela-producao td {
+  padding: 12px 14px;
+  font-size: 14px;
+  border-bottom: 1px solid #eef2f1;
+}
+
+#tabela-producao tbody tr:nth-child(even) { background: #f8fbfa; }
+#tabela-producao tbody tr:hover           { background: #eaf3f1; }
+
+#tabela-producao td button {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.feito {
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Situação ---------- */
+.status {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  border-radius: 12px;
+}
+
+.status.planejada { background: #dce9fb; color: #1f5aa6; }
+.status.andamento { background: #fff1cc; color: #a06b00; }
+.status.concluida { background: #d9f2e6; color: #1e7a4c; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 768px) {
+  #producao { padding: 16px 12px; }
+  .formulario { padding: 16px; }
+
+  #tabela-producao {
+    display: block;
+    overflow-x: auto;
+  }
+}
