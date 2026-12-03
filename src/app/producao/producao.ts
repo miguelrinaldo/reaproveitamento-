@@ -1,9 +1,9 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Producao } from '../models/producao'
-import { PRODUCAO_EXEMPLO } from '../model/producao-exemplo';
-import { ProducaoService } from '../service/producao.service';
+import { StatusProducao, Producao} from '../models/producao'
+import { ProducaoService } from '../service/producao-service';
+import { PRODUCAO_EXEMPLO } from '../models/producao-exemplo';
 
 @Component({
   selector: 'app-producao',

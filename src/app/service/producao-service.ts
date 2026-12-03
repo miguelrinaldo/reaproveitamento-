@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Producao, StatusProducao } from '../models/producao
+import { Producao, StatusProducao } from '../models/producao';
 
 @Injectable({ providedIn: 'root' })
 export class ProducaoService {

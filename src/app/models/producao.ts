@@ -11,5 +11,3 @@ export interface Producao {
   status: StatusProducao;
 }
 
-import { Producao } from './producao.model';
-
