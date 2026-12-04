@@ -1,1 +1,110 @@
-<p>descartes works!</p>
+<div id="descartes">
+
+  <section class="topo">
+    <h1>Descartes</h1>
+    <p>Registre os alimentos descartados e o motivo de cada perda.</p>
+  </section>
+
+  @if (usandoExemplo()) {
+    <p class="aviso">API indisponível: exibindo descartes de exemplo.</p>
+  }
+
+  <section class="cards">
+    <div class="card">
+      <span class="card-titulo">Descartes registrados</span>
+      <strong class="card-valor">{{ total() }}</strong>
+    </div>
+    <div class="card">
+      <span class="card-titulo">Neste mês</span>
+      <strong class="card-valor">{{ noMes() }}</strong>
+    </div>
+  </section>
+
+  @if (mensagem()) {
+    <p class="mensagem" [class.erro]="erro()">{{ mensagem() }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
+    <h2>{{ editandoId() ? 'Editar descarte' : 'Novo descarte' }}</h2>
+
+    <div class="linha">
+      <label>Alimento
+        <select formControlName="idItem">
+          <option [ngValue]="0">Selecione o alimento</option>
+          @for (a of alimentos(); track a.idItem) {
+            <option [ngValue]="a.idItem">{{ a.item }} ({{ a.unidade }})</option>
+          }
+        </select>
+        @if (invalido('idItem')) { <small>Selecione o alimento descartado.</small> }
+      </label>
+
+      <label>Quantidade
+        <input type="number" formControlName="quantidade" min="0" step="0.01" placeholder="Ex.: 3,5" />
+        @if (invalido('quantidade')) { <small>Informe uma quantidade maior que zero.</small> }
+      </label>
+
+      <label>Motivo
+        <select formControlName="motivo">
+          <option value="">Selecione o motivo</option>
+          @for (m of motivos; track m) {
+            <option [value]="m">{{ m }}</option>
+          }
+        </select>
+        @if (invalido('motivo')) { <small>Selecione o motivo do descarte.</small> }
+      </label>
+
+      <label>Data do descarte
+        <input type="date" formControlName="dataDescarte" />
+        @if (invalido('dataDescarte')) { <small>Informe a data do descarte.</small> }
+      </label>
+    </div>
+
+    <div class="linha">
+      <label>Observação
+        <input formControlName="observacao" maxlength="200" placeholder="Opcional: o que aconteceu?" />
+        @if (invalido('observacao')) { <small>Use no máximo 200 caracteres.</small> }
+      </label>
+    </div>
+
+    <div class="acoes">
+      <button type="submit">{{ editandoId() ? 'Atualizar' : 'Registrar' }}</button>
+      @if (editandoId()) {
+        <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
+      }
+    </div>
+  </form>
+
+  <input id="buscar" type="search" placeholder="Buscar por alimento, motivo ou observação" (input)="buscar($event)" />
+
+  <div class="tabela-wrap">
+    <table id="tabela-descartes">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Alimento</th>
+          <th>Quantidade</th>
+          <th>Motivo</th>
+          <th>Data</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (d of filtrados(); track d.idDescarte) {
+          <tr>
+            <td>{{ d.idDescarte }}</td>
+            <td>{{ d.item }}</td>
+            <td>{{ d.quantidade }} {{ d.unidade }}</td>
+            <td>{{ d.motivo }}</td>
+            <td>{{ d.dataDescarte | date: 'dd/MM/yyyy' }}</td>
+            <td>
+              <button type="button" (click)="editar(d)">Editar</button>
+              <button type="button" class="perigo" (click)="excluir(d)">Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6">Nenhum descarte encontrado.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

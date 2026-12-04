@@ -6,10 +6,11 @@ import { ProducaoPage } from './producao/producao';
 import { CategoriaPage } from './categorias/categorias';
 import { Funcionarios } from './funcionarios/funcionarios';
 import { ListaAlimentos } from './alimentos/alimentos';
+import { Descartes } from './descartes/descartes';
 
 
 @Component({
-  imports: [RouterOutlet, PainelGestor, PainelFuncionario, ProducaoPage, CategoriaPage, Funcionarios, ListaAlimentos],
+  imports: [RouterOutlet, PainelGestor, PainelFuncionario, ProducaoPage, CategoriaPage, Funcionarios, ListaAlimentos, Descartes],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
