@@ -1,0 +1,235 @@
+/* Lista de alimentos — Reaproveitamento+ (mesmo padrão visual de Categorias e Funcionários) */
+
+:host {
+  display: block;
+}
+
+#lista-alimentos {
+  --verde-900: #123524;
+  --verde-700: #1f5a3c;
+  --verde-500: #3f8f5f;
+  --verde-100: #e3f1e7;
+  --fundo: #f5f8f4;
+  --superficie: #ffffff;
+  --texto: #1b2a22;
+  --texto-suave: #5c6f64;
+  --borda: #d5e0d8;
+  --perigo: #b3372b;
+  --perigo-fundo: #fbe9e6;
+  --aviso: #8a5a00;
+  --aviso-fundo: #fff3d6;
+  --raio: 10px;
+
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+  color: var(--texto);
+  background: var(--fundo);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+/* Topo */
+#lista-alimentos .topo {
+  margin-bottom: 24px;
+  padding-left: 16px;
+  border-left: 5px solid var(--verde-500);
+}
+
+#lista-alimentos .topo h1 {
+  margin: 0 0 4px;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--verde-900);
+}
+
+#lista-alimentos .topo p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+/* Avisos e mensagens */
+#lista-alimentos .aviso,
+#lista-alimentos .mensagem {
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  border-radius: var(--raio);
+  font-size: 0.95rem;
+}
+
+#lista-alimentos .aviso {
+  color: var(--aviso);
+  background: var(--aviso-fundo);
+  border: 1px solid #f0d58f;
+}
+
+#lista-alimentos .mensagem {
+  color: var(--verde-700);
+  background: var(--verde-100);
+  border: 1px solid #b9dcc5;
+}
+
+/* Indicadores */
+#lista-alimentos .cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+#lista-alimentos .card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 200px;
+  padding: 16px 20px;
+  color: #fff;
+  background: var(--verde-700);
+  border-radius: var(--raio);
+}
+
+#lista-alimentos .card:nth-child(2) {
+  background: var(--verde-500);
+}
+
+#lista-alimentos .card-titulo {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+#lista-alimentos .card-valor {
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+
+/* Filtros */
+#lista-alimentos .filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#lista-alimentos input,
+#lista-alimentos select {
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--texto);
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+
+#lista-alimentos input::placeholder {
+  color: #93a39a;
+}
+
+#lista-alimentos input:focus-visible,
+#lista-alimentos select:focus-visible {
+  outline: 3px solid #9fd2b2;
+  outline-offset: 1px;
+}
+
+#lista-alimentos #buscar {
+  flex: 1 1 260px;
+  max-width: 360px;
+}
+
+#lista-alimentos #filtro-categoria {
+  flex: 0 1 220px;
+}
+
+/* Tabela (rola na horizontal se não couber) */
+#lista-alimentos .tabela-wrap {
+  overflow-x: auto;
+}
+
+#lista-alimentos table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+#lista-alimentos table th,
+#lista-alimentos table td {
+  padding: 12px 16px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--borda);
+}
+
+#lista-alimentos table thead th {
+  font-size: 0.9rem;
+  color: var(--verde-900);
+  background: var(--verde-100);
+}
+
+#lista-alimentos table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#lista-alimentos table tbody tr:hover {
+  background: #f1f7f3;
+}
+
+#lista-alimentos table td:first-child {
+  font-weight: 600;
+  color: var(--verde-900);
+}
+
+/* A descrição pode ser longa: quebra em vez de alargar a tabela */
+#lista-alimentos table td.descricao {
+  min-width: 220px;
+  max-width: 320px;
+  white-space: normal;
+  color: var(--texto-suave);
+}
+
+#lista-alimentos table td[colspan] {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* Situação */
+#lista-alimentos .situacao {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--verde-700);
+  background: var(--verde-100);
+  border-radius: 999px;
+}
+
+#lista-alimentos .situacao.inativo {
+  color: var(--perigo);
+  background: var(--perigo-fundo);
+}
+
+/* Celular */
+@media (max-width: 600px) {
+  #lista-alimentos {
+    padding: 20px 14px 40px;
+  }
+
+  #lista-alimentos .topo h1 {
+    font-size: 1.6rem;
+  }
+
+  #lista-alimentos .card,
+  #lista-alimentos #buscar,
+  #lista-alimentos #filtro-categoria {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  #lista-alimentos table th,
+  #lista-alimentos table td {
+    padding: 10px;
+  }
+}

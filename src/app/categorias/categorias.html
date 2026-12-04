@@ -1,9 +1,66 @@
-<div id="div-categoria">
+<div id="categorias">
 
-    <h2>Cadastro de categoria</h2>
+  <section class="topo">
+    <h1>Categorias</h1>
+    <p>Organize os alimentos do Reaproveitamento+ por tipo.</p>
+  </section>
 
-    <form id="form-categoria"></form>
+  @if (usandoExemplo()) {
+    <p class="aviso">API indisponível: exibindo categorias de exemplo.</p>
+  }
 
+  <section class="cards">
+    <div class="card">
+      <span class="card-titulo">Categorias cadastradas</span>
+      <strong class="card-valor">{{ total() }}</strong>
+    </div>
+  </section>
 
+  @if (mensagem()) {
+    <p class="mensagem" [class.erro]="erro()">{{ mensagem() }}</p>
+  }
 
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
+    <h2>{{ editandoId() ? 'Editar categoria' : 'Nova categoria' }}</h2>
+
+    <div class="linha">
+      <label>Nome da categoria
+        <input formControlName="categoria" maxlength="50" placeholder="Ex.: Hortifruti" />
+        @if (invalido('categoria')) { <small>Informe de 3 a 50 letras.</small> }
+      </label>
+
+      <div class="acoes">
+        <button type="submit">{{ editandoId() ? 'Atualizar' : 'Cadastrar' }}</button>
+        @if (editandoId()) {
+          <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
+        }
+      </div>
+    </div>
+  </form>
+
+  <input id="buscar" type="search" placeholder="Buscar categoria" (input)="buscar($event)" />
+
+  <table id="tabela-categorias">
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Categoria</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (c of filtradas(); track c.idCategoria) {
+        <tr>
+          <td>{{ c.idCategoria }}</td>
+          <td>{{ c.categoria }}</td>
+          <td>
+            <button (click)="editar(c)">Editar</button>
+            <button class="perigo" (click)="excluir(c)">Excluir</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="3">Nenhuma categoria encontrada.</td></tr>
+      }
+    </tbody>
+  </table>
 </div>

@@ -1,0 +1,305 @@
+/* Categorias — Reaproveitamento+ */
+
+:host {
+  display: block;
+}
+
+#categorias {
+  --verde-900: #123524;
+  --verde-700: #1f5a3c;
+  --verde-500: #3f8f5f;
+  --verde-100: #e3f1e7;
+  --fundo: #f5f8f4;
+  --superficie: #ffffff;
+  --texto: #1b2a22;
+  --texto-suave: #5c6f64;
+  --borda: #d5e0d8;
+  --perigo: #b3372b;
+  --perigo-fundo: #fbe9e6;
+  --aviso: #8a5a00;
+  --aviso-fundo: #fff3d6;
+  --raio: 10px;
+
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+  color: var(--texto);
+  background: var(--fundo);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+/* Topo */
+#categorias .topo {
+  margin-bottom: 24px;
+  padding-left: 16px;
+  border-left: 5px solid var(--verde-500);
+}
+
+#categorias .topo h1 {
+  margin: 0 0 4px;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--verde-900);
+}
+
+#categorias .topo p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+/* Avisos e mensagens */
+#categorias .aviso,
+#categorias .mensagem {
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  border-radius: var(--raio);
+  font-size: 0.95rem;
+}
+
+#categorias .aviso {
+  color: var(--aviso);
+  background: var(--aviso-fundo);
+  border: 1px solid #f0d58f;
+}
+
+#categorias .mensagem {
+  color: var(--verde-700);
+  background: var(--verde-100);
+  border: 1px solid #b9dcc5;
+}
+
+#categorias .mensagem.erro {
+  color: var(--perigo);
+  background: var(--perigo-fundo);
+  border-color: #f0bdb6;
+}
+
+/* Indicador */
+#categorias .cards {
+  display: flex;
+  margin-bottom: 24px;
+}
+
+#categorias .card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 220px;
+  padding: 16px 20px;
+  color: #fff;
+  background: var(--verde-700);
+  border-radius: var(--raio);
+}
+
+#categorias .card-titulo {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+#categorias .card-valor {
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+
+/* Formulário */
+#categorias .formulario {
+  margin-bottom: 28px;
+  padding: 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+#categorias .formulario h2 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  color: var(--verde-900);
+}
+
+#categorias .linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+#categorias .formulario label {
+  display: flex;
+  flex: 1 1 280px;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+#categorias .formulario small {
+  font-weight: 400;
+  color: var(--perigo);
+}
+
+#categorias input {
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--texto);
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+
+#categorias input::placeholder {
+  color: #93a39a;
+}
+
+#categorias input:focus-visible,
+#categorias button:focus-visible {
+  outline: 3px solid #9fd2b2;
+  outline-offset: 1px;
+}
+
+#categorias input.ng-invalid.ng-touched {
+  border-color: var(--perigo);
+}
+
+/* Botões */
+#categorias .acoes {
+  display: flex;
+  gap: 8px;
+}
+
+#categorias button {
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--verde-700);
+  border: 1px solid var(--verde-700);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#categorias button:hover {
+  background: var(--verde-900);
+}
+
+#categorias button.secundario {
+  color: var(--verde-700);
+  background: transparent;
+  border-color: var(--borda);
+}
+
+#categorias button.secundario:hover {
+  background: var(--verde-100);
+}
+
+#categorias button.perigo {
+  color: var(--perigo);
+  background: transparent;
+  border-color: #e5b4ae;
+}
+
+#categorias button.perigo:hover {
+  color: #fff;
+  background: var(--perigo);
+  border-color: var(--perigo);
+}
+
+/* Busca */
+#categorias #buscar {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin-bottom: 16px;
+}
+
+/* Tabela */
+#categorias #tabela-categorias {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+#categorias #tabela-categorias th,
+#categorias #tabela-categorias td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+}
+
+#categorias #tabela-categorias thead th {
+  font-size: 0.9rem;
+  color: var(--verde-900);
+  background: var(--verde-100);
+}
+
+#categorias #tabela-categorias tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#categorias #tabela-categorias tbody tr:hover {
+  background: #f1f7f3;
+}
+
+#categorias #tabela-categorias td:first-child,
+#categorias #tabela-categorias th:first-child {
+  width: 90px;
+  color: var(--texto-suave);
+}
+
+#categorias #tabela-categorias td:last-child {
+  display: flex;
+  gap: 8px;
+}
+
+#categorias #tabela-categorias td button {
+  padding: 6px 12px;
+  font-size: 0.88rem;
+}
+
+#categorias #tabela-categorias td[colspan] {
+  display: table-cell;
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* Celular */
+@media (max-width: 600px) {
+  #categorias {
+    padding: 20px 14px 40px;
+  }
+
+  #categorias .topo h1 {
+    font-size: 1.6rem;
+  }
+
+  #categorias .card,
+  #categorias #buscar {
+    width: 100%;
+    max-width: none;
+  }
+
+  #categorias .acoes {
+    width: 100%;
+  }
+
+  #categorias .acoes button {
+    flex: 1;
+  }
+
+  #categorias #tabela-categorias th,
+  #categorias #tabela-categorias td {
+    padding: 10px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #categorias button {
+    transition: none;
+  }
+}

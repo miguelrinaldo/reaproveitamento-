@@ -1,1 +1,138 @@
-<p>funcionarios works!</p>
+<div id="funcionarios">
+
+  <section class="topo">
+    <h1>Funcionários</h1>
+    <p>Cadastre e acompanhe a equipe do Reaproveitamento+.</p>
+  </section>
+
+  @if (usandoExemplo()) {
+    <p class="aviso">API indisponível: exibindo funcionários de exemplo.</p>
+  }
+
+  <section class="cards">
+    <div class="card">
+      <span class="card-titulo">Funcionários cadastrados</span>
+      <strong class="card-valor">{{ total() }}</strong>
+    </div>
+  </section>
+
+  @if (mensagem()) {
+    <p class="mensagem" [class.erro]="erro()">{{ mensagem() }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
+    <h2>{{ editandoId() ? 'Editar funcionário' : 'Novo funcionário' }}</h2>
+
+    <h3>Dados pessoais</h3>
+    <div class="linha">
+      <label>Nome completo
+        <input formControlName="nome" maxlength="100" placeholder="Ex.: Marina Souza" />
+        @if (invalido('nome')) { <small>Informe o nome (mínimo 3 letras).</small> }
+      </label>
+
+      <label>CPF
+        <input formControlName="cpf" maxlength="11" inputmode="numeric" placeholder="Somente números" />
+        @if (invalido('cpf')) { <small>Informe os 11 números do CPF.</small> }
+      </label>
+
+      <label>Sexo
+        <select formControlName="sexo">
+          <option value="">Selecione</option>
+          <option value="F">Feminino</option>
+          <option value="M">Masculino</option>
+        </select>
+        @if (invalido('sexo')) { <small>Selecione o sexo.</small> }
+      </label>
+
+      <label>Data de nascimento
+        <input type="date" formControlName="dataNascimento" />
+        @if (invalido('dataNascimento')) { <small>Informe a data de nascimento.</small> }
+      </label>
+    </div>
+
+    <div class="linha">
+      <label>E-mail
+        <input type="email" formControlName="email" maxlength="100" placeholder="nome@empresa.com" />
+        @if (invalido('email')) { <small>Informe um e-mail válido.</small> }
+      </label>
+
+      <label>Telefone
+        <input formControlName="telefone" maxlength="11" inputmode="numeric" placeholder="DDD + número" />
+        @if (invalido('telefone')) { <small>Informe DDD e número (10 ou 11 dígitos).</small> }
+      </label>
+    </div>
+
+    <h3>Trabalho</h3>
+    <div class="linha">
+      <label>Cargo
+        <input formControlName="cargo" maxlength="50" placeholder="Ex.: Estoquista" />
+        @if (invalido('cargo')) { <small>Informe o cargo.</small> }
+      </label>
+
+      <label>Data de admissão
+        <input type="date" formControlName="dataAdmissao" />
+        @if (invalido('dataAdmissao')) { <small>Informe a data de admissão.</small> }
+      </label>
+    </div>
+
+    <h3>Endereço</h3>
+    <div class="linha">
+      <label>CEP
+        <input formControlName="cep" maxlength="8" inputmode="numeric" placeholder="Somente números" />
+        @if (invalido('cep')) { <small>Informe os 8 números do CEP.</small> }
+      </label>
+
+      <label>Número
+        <input formControlName="numero" maxlength="10" placeholder="Ex.: 120" />
+        @if (invalido('numero')) { <small>Informe o número.</small> }
+      </label>
+
+      <label>Complemento
+        <input formControlName="complemento" maxlength="50" placeholder="Apto, sala, bloco (opcional)" />
+      </label>
+    </div>
+
+    <div class="acoes">
+      <button type="submit">{{ editandoId() ? 'Atualizar' : 'Cadastrar' }}</button>
+      @if (editandoId()) {
+        <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
+      }
+    </div>
+  </form>
+
+  <input id="buscar" type="search" placeholder="Buscar por nome, CPF, cargo ou e-mail" (input)="buscar($event)" />
+
+  <div class="tabela-wrap">
+    <table id="tabela-funcionarios">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Nome</th>
+          <th>CPF</th>
+          <th>Cargo</th>
+          <th>E-mail</th>
+          <th>Admissão</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (f of filtradas(); track f.idPessoa) {
+          <tr>
+            <td>{{ f.idPessoa }}</td>
+            <td>{{ f.nome }}</td>
+            <td>{{ formatarCpf(f.cpf) }}</td>
+            <td>{{ f.cargo }}</td>
+            <td>{{ f.email }}</td>
+            <td>{{ f.dataAdmissao | date: 'dd/MM/yyyy' }}</td>
+            <td>
+              <button type="button" (click)="editar(f)">Editar</button>
+              <button type="button" class="perigo" (click)="excluir(f)">Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7">Nenhum funcionário encontrado.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

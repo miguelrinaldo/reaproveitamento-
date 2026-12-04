@@ -1,17 +1,74 @@
-<div id="div-alimento">
+<div id="lista-alimentos">
 
-    <h2>Cadastro de alimento</h2>
+  <section class="topo">
+    <h1>Alimentos</h1>
+    <p>Consulte os alimentos disponíveis para reaproveitamento.</p>
+  </section>
 
-   <form id="form-alimento">
+  @if (usandoExemplo()) {
+    <p class="aviso">API indisponível: exibindo alimentos de exemplo.</p>
+  }
 
+  <section class="cards">
+    <div class="card">
+      <span class="card-titulo">Alimentos cadastrados</span>
+      <strong class="card-valor">{{ total() }}</strong>
+    </div>
+    <div class="card">
+      <span class="card-titulo">Disponíveis</span>
+      <strong class="card-valor">{{ ativos() }}</strong>
+    </div>
+  </section>
 
+  <div class="filtros">
+    <input id="buscar" type="search" placeholder="Buscar alimento" (input)="buscar($event)" />
 
+    <select id="filtro-categoria" (change)="filtrarCategoria($event)">
+      <option value="">Todas as categorias</option>
+      @for (c of categorias(); track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+  </div>
 
+  @if (carregando()) {
+    <p class="mensagem">Carregando alimentos...</p>
+  }
 
-
-
-
-   </form>
-
-
+  <div class="tabela-wrap">
+    <table id="tabela-alimentos">
+      <thead>
+        <tr>
+          <th>Alimento</th>
+          <th>Categoria</th>
+          <th>Descrição</th>
+          <th>Preço</th>
+          <th>Unidade</th>
+          <th>Estoque</th>
+          <th>Situação</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of filtrados(); track a.idItem ?? a.item) {
+          <tr>
+            <td>{{ a.item }}</td>
+            <td>{{ nomeCategoria(a) }}</td>
+            <td class="descricao">{{ a.descricaoItem }}</td>
+            <td>{{ formatarPreco(a.preco) }}</td>
+            <td>{{ a.unidade }}</td>
+            <td>{{ a.quantidadeEstoque ?? '—' }}</td>
+            <td>
+              <span class="situacao" [class.inativo]="!ehAtivo(a)">
+                {{ ehAtivo(a) ? 'Disponível' : 'Indisponível' }}
+              </span>
+            </td>
+          </tr>
+        } @empty {
+          @if (!carregando()) {
+            <tr><td colspan="7">Nenhum alimento encontrado.</td></tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
 </div>

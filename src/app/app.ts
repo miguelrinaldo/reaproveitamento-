@@ -3,9 +3,13 @@ import { RouterOutlet } from '@angular/router';
 import { PainelGestor } from './painel-gestor/painel-gestor';
 import { PainelFuncionario } from './painel-funcionario/painel-funcionario';
 import { ProducaoPage } from './producao/producao';
+import { CategoriaPage } from './categorias/categorias';
+import { Funcionarios } from './funcionarios/funcionarios';
+import { ListaAlimentos } from './alimentos/alimentos';
+
 
 @Component({
-  imports: [RouterOutlet, PainelGestor, PainelFuncionario, ProducaoPage],
+  imports: [RouterOutlet, PainelGestor, PainelFuncionario, ProducaoPage, CategoriaPage, Funcionarios, ListaAlimentos],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
